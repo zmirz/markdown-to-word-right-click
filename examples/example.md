@@ -9,3 +9,5 @@ This is **bold**, this is *italic*, and this is a [link](https://pandoc.org/).
 | --- | --- |
 | `**bold**` | bold text |
 | `# Heading` | heading style |
+
+Convert this file to Word, then try converting the generated Word document back to Markdown.

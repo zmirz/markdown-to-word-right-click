@@ -2,11 +2,13 @@ $ErrorActionPreference = "Stop"
 
 $appName = "MarkdownToWordRightClick"
 $installDir = Join-Path $env:LOCALAPPDATA $appName
-$extensions = @(".md", ".markdown")
+$menuKeys = @(
+    "HKCU:\Software\Classes\SystemFileAssociations\.md\shell\ConvertMarkdownToWord",
+    "HKCU:\Software\Classes\SystemFileAssociations\.markdown\shell\ConvertMarkdownToWord",
+    "HKCU:\Software\Classes\SystemFileAssociations\.docx\shell\ConvertWordToMarkdown"
+)
 
-foreach ($extension in $extensions) {
-    $menuKey = "HKCU:\Software\Classes\SystemFileAssociations\$extension\shell\ConvertMarkdownToWord"
-
+foreach ($menuKey in $menuKeys) {
     if (Test-Path -LiteralPath $menuKey) {
         Remove-Item -LiteralPath $menuKey -Recurse -Force
     }
@@ -16,4 +18,4 @@ if (Test-Path -LiteralPath $installDir) {
     Remove-Item -LiteralPath $installDir -Recurse -Force
 }
 
-Write-Host "Removed Markdown to Word right-click menu."
+Write-Host "Removed Markdown and Word right-click converters."
